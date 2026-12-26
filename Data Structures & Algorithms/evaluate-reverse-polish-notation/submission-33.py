@@ -1,0 +1,16 @@
+class Solution:
+    def evalRPN(self, tokens: List[str]) -> int:
+        intermediates = []
+        for c in tokens:
+            if c not in {"+", "-", "*", "/"}:
+                intermediates.append(int(c))
+            else:
+                if c == "+":
+                    intermediates.append(intermediates.pop(-2) + intermediates.pop())
+                elif c == "-":
+                    intermediates.append(intermediates.pop(-2)- intermediates.pop())
+                elif c == "*":
+                    intermediates.append(intermediates.pop(-2) * intermediates.pop())
+                elif c == "/":
+                    intermediates.append(int(intermediates.pop(-2)/intermediates.pop()))
+        return intermediates.pop()
